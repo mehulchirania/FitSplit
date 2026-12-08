@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, ChevronLeft, CloseIcon, ExternalIcon, SearchIcon, ShareIcon } from "@/components/app/icons";
 import { Sheet } from "@/components/app/sheet";
+import { Brand } from "@/components/planner/site-frame";
 import { ExerciseSheet, exerciseMeta, useExerciseDetail } from "@/components/planner/exercise-sheet";
 import type { IndexedExercise } from "@/lib/catalog";
 import { BOX_PHOTO, DAY_PHOTO } from "@/lib/photos";
@@ -170,6 +171,7 @@ function Overview({
           <Link href={`/plan/${plan.slug}`} className="round-btn" aria-label={`All ${plan.title} days`}>
             <ChevronLeft size={22} />
           </Link>
+          <Brand className="hero__brand" />
         </div>
         <div className="hero__text">
           <p className="hero__kicker">{plan.title}</p>
@@ -356,6 +358,7 @@ function Workout({
               <span key={i} data-on={i <= pos || undefined} />
             ))}
           </div>
+          <Brand compact />
         </div>
         <div className="hero__text">
           <p className="hero__kicker">
@@ -394,7 +397,11 @@ function Workout({
             // eslint-disable-next-line @next/next/no-img-element -- third-party wger drawing
             <img className="detail__image" src={e.image} alt={`${e.name} position`} />
           )}
-          {!ready && <p className="muted" role="status">Loading the steps</p>}
+          {!ready && (
+            <ul className="steps-skeleton" role="status" aria-label="Loading the steps">
+              <li /><li /><li /><li />
+            </ul>
+          )}
           {ready && !detail && <p role="alert">Could not load the steps. Check your connection.</p>}
           {steps.length > 0 && (
             <ol className="detail__steps">
@@ -450,6 +457,7 @@ function Done({ plan, day, slots }: { plan: Plan; day: Day; slots: Slot[] }) {
           <Link href="/" className="round-btn" aria-label="Home">
             <CloseIcon size={20} />
           </Link>
+          <Brand className="hero__brand" />
         </div>
         <div className="hero__text">
           <p className="hero__kicker">{plan.title}</p>

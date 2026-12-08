@@ -1,18 +1,26 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
+import { PageBar } from "@/components/planner/site-frame";
 
 export const dynamic = "force-static";
 export const metadata = { title: "Exercise data notice | FitSplit" };
 
 // Read at build time: the page is static, so NOTICE.md stays the single source.
 const notice = readFileSync(join(process.cwd(), "src/data/exercises/NOTICE.md"), "utf8");
+// The page draws its own title, so drop the file's first heading.
+const body = notice.replace(/^# .*\s+/, "");
 
 export default function ExerciseDataNoticePage() {
   return (
-    <main style={{ margin: "0 auto", maxWidth: 760, padding: "48px 20px", color: "var(--text)" }}>
-      <Link href="/about" style={{ color: "var(--text-soft)", fontSize: "0.9rem" }}>Back to About</Link>
-      <pre style={{ marginTop: 24, whiteSpace: "pre-wrap", font: "inherit", lineHeight: 1.6 }}>{notice}</pre>
-    </main>
+    <>
+      <PageBar>
+        <Link href="/about">About</Link>
+      </PageBar>
+      <main className="notice-page">
+        <h1 className="notice-page__title">Exercise dataset notice</h1>
+        <pre className="notice-page__body">{body}</pre>
+      </main>
+    </>
   );
 }

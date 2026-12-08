@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { LEGAL_DOCUMENTS, getLegalDocument, type LegalDocumentKey } from "@/lib/legal-documents";
 import { applyLegalTokens, legalTokens } from "@/lib/legal-config";
+import { PageBar } from "@/components/planner/site-frame";
 
 function escapeHtml(value: string) {
   return value
@@ -135,18 +136,10 @@ export function LegalDocumentPage({ documentKey, children }: { documentKey: Lega
 
   return (
     <div className="legal-page">
-      <header className="legal-header">
-        <Link href="/" className="legal-brand" aria-label="FitSplit home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/new_logo.png" alt="FitSplit" width="52" height="22" />
-          <span>FitSplit</span>
-        </Link>
-        <nav className="legal-nav" aria-label="Legal documents">
-          <Link href="/">Home</Link>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/terms">Terms</Link>
-        </nav>
-      </header>
+      <PageBar>
+        <Link href="/privacy">Privacy</Link>
+        <Link href="/terms">Terms</Link>
+      </PageBar>
 
       <main className="legal-shell">
         <aside className="legal-toc" aria-label="Legal document links">
@@ -168,50 +161,18 @@ export function LegalDocumentPage({ documentKey, children }: { documentKey: Lega
           min-height: 100vh;
           background: var(--bg);
           color: var(--text);
-          font-family: var(--font-inter), Inter, system-ui, sans-serif;
+
         }
-        .legal-header {
-          position: sticky;
-          top: 0;
-          z-index: 20;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: var(--space-6);
-          padding: var(--space-4) clamp(var(--space-5), 5vw, var(--space-12));
-          border-bottom: 1px solid var(--border);
-          background: var(--surface-glass);
-          backdrop-filter: blur(16px);
-          -webkit-backdrop-filter: blur(16px);
-        }
-        .legal-brand,
-        .legal-nav,
         .legal-toc,
         .legal-toc a {
           display: flex;
           align-items: center;
         }
-        .legal-brand {
-          gap: var(--space-2);
-          color: var(--text);
-          font-weight: 800;
-          font-size: var(--text-lg);
-          text-decoration: none;
-        }
-        .legal-brand img {
-          width: 52px;
-          height: auto;
-        }
-        .legal-nav {
-          gap: var(--space-4);
-        }
-        .legal-nav a,
         .legal-toc a,
         .legal-article a {
           color: var(--brand);
           text-decoration: none;
         }
-        .legal-nav a:hover,
         .legal-toc a:hover,
         .legal-article a:hover {
           text-decoration: underline;
@@ -225,7 +186,7 @@ export function LegalDocumentPage({ documentKey, children }: { documentKey: Lega
           display: grid;
           grid-template-columns: 240px minmax(0, 820px);
           gap: var(--space-12);
-          width: min(1180px, calc(100% - 40px));
+          width: min(1180px, calc(100% - 2 * var(--spacing-gutter)));
           margin: 0 auto;
           padding: var(--space-16) 0 var(--space-24);
         }
@@ -270,13 +231,18 @@ export function LegalDocumentPage({ documentKey, children }: { documentKey: Lega
         .legal-article h3,
         .legal-article h4 {
           color: var(--text);
-          font-family: var(--font-archivo), "Archivo", var(--font-inter), "Inter", system-ui, sans-serif;
-          letter-spacing: var(--tracking-normal);
+          font-family: var(--font-display-stack);
+          letter-spacing: -0.01em;
           line-height: var(--leading-tight);
+          text-wrap: balance;
         }
         .legal-article h1 {
           margin: 0 0 var(--space-4);
-          font-size: clamp(2.125rem, 5vw, 3.375rem);
+          font-size: clamp(2.25rem, 6vw, 3.5rem);
+          font-stretch: 80%;
+          font-weight: 800;
+          line-height: 0.95;
+          text-transform: uppercase;
         }
         .legal-article h2 {
           margin: var(--space-10) 0 var(--space-3);
@@ -292,6 +258,12 @@ export function LegalDocumentPage({ documentKey, children }: { documentKey: Lega
         }
         .legal-article p {
           margin: 0 0 var(--space-5);
+        }
+        /* the "Version · Last updated" line under the title */
+        .legal-article h1 + p strong {
+          color: var(--text-faint);
+          font-size: var(--text-sm);
+          font-weight: 600;
         }
         .legal-article ul {
           margin: 0 0 var(--space-6);
@@ -348,31 +320,37 @@ export function LegalDocumentPage({ documentKey, children }: { documentKey: Lega
           font-size: var(--text-base);
         }
         @media (max-width: 768px) {
-          .legal-header {
-            align-items: flex-start;
-            flex-direction: column;
-          }
           .legal-shell {
             grid-template-columns: 1fr;
             gap: var(--space-8);
             padding-top: var(--space-8);
           }
+          /* on phones the contents become one swipeable row, so the text starts on screen one */
           .legal-toc {
             position: static;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            width: 100%;
+            flex-direction: row;
+            gap: var(--space-2);
+            overflow-x: auto;
+            scrollbar-width: none;
+            border: 0;
+            background: none;
+            padding: 0;
+            margin-inline: calc(var(--spacing-gutter) * -1);
+            padding-inline: var(--spacing-gutter);
           }
           .legal-toc p {
-            grid-column: 1 / -1;
+            display: none;
           }
-        }
-        @media (max-width: 480px) {
-          .legal-nav {
-            flex-wrap: wrap;
+          .legal-toc a {
+            flex: none;
+            min-height: var(--hit-min);
+            padding: 0 var(--space-4);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-pill);
+            white-space: nowrap;
           }
-          .legal-toc {
-            grid-template-columns: 1fr;
+          .legal-toc a[aria-current="page"] {
+            border-color: var(--brand);
           }
         }
       `}</style>

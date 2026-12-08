@@ -7,6 +7,7 @@ import { ArrowRight, ChevronLeft } from "@/components/app/icons";
 import { findPlan } from "@/lib/plans";
 import { saveProfile, useSaved } from "@/lib/store";
 import { DAY_CHOICES, GOALS, KITS, planFor, type Goal, type Kit } from "@/lib/trainer";
+import { Brand } from "@/components/planner/site-frame";
 import { Photo } from "./photo";
 
 const PHOTO = ["deadliftDark", "rack", "dumbbellsDark"] as const;
@@ -54,6 +55,7 @@ export function Setup() {
                 <span key={i} data-on={i <= step || undefined} />
               ))}
             </div>
+            <Brand compact />
           </div>
           <div className="hero__text">
             <p className="hero__kicker">Question {step + 1} of 3</p>

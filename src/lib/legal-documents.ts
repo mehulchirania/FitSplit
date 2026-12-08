@@ -22,7 +22,7 @@ export const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
     title: "Terms of Service",
     href: "/terms",
     source: "terms-of-service.md",
-    description: "The terms that govern your FitSplit account, your content, and liability."
+    description: "The terms for using FitSplit: the routines, your device data, health and liability."
   },
   {
     key: "privacy",
@@ -36,7 +36,7 @@ export const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
     title: "Cookie Policy",
     href: "/cookies",
     source: "cookie-policy.md",
-    description: "The cookies and browser storage FitSplit uses. Essential only; no advertising or tracking cookies."
+    description: "FitSplit sets no cookies. The browser storage it uses, listed in full."
   },
   {
     key: "acceptable-use",
@@ -57,14 +57,14 @@ export const LEGAL_DOCUMENTS: LegalDocumentMeta[] = [
     title: "Data Rights and Grievance Notice",
     href: "/data-rights",
     source: "data-rights-and-grievance-notice.md",
-    description: "How to access, correct, erase or export your data, withdraw consent, nominate someone, or raise a grievance."
+    description: "How to view, change or erase the answers on your device, withdraw consent, or raise a grievance."
   },
   {
     key: "consent-notice",
     title: "Consent Notice",
     href: "/consent-notice",
     source: "consent-notice.md",
-    description: "Plain-language summary of what you agree to when you create an account."
+    description: "What you agree to by using FitSplit, and the one optional choice it asks for."
   },
   {
     key: "subprocessors",

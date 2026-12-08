@@ -54,7 +54,11 @@ export function ExerciseSheet({
             // eslint-disable-next-line @next/next/no-img-element -- third-party wger picture, already small
             <img className="detail__image" src={shown.image} alt={`${shown.name} position`} />
           )}
-          {!ready && <p className="detail__meta" role="status">Loading instructions</p>}
+          {!ready && (
+            <ul className="steps-skeleton" role="status" aria-label="Loading instructions">
+              <li /><li /><li /><li />
+            </ul>
+          )}
           {ready && !detail && <p role="alert">Could not load the instructions. Check your connection and open it again.</p>}
           {detail?.description && <p>{detail.description}</p>}
           {detail && detail.steps.length > 0 && (

@@ -76,6 +76,104 @@
   width: auto;
 }
 
+.brand {
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  text-decoration: none;
+  transition: opacity var(--dur-press) ease-out, transform var(--dur-press) ease-out;
+}
+
+.brand:hover {
+  opacity: 0.8;
+}
+
+.brand:active {
+  transform: scale(0.96);
+}
+
+/* logo only, sized to the round buttons it sits beside */
+.brand--compact {
+  justify-content: center;
+  min-width: var(--hit-min);
+}
+
+/* in the photo top bar the logo sits right, opposite the back button */
+.hero__brand {
+  margin-left: auto;
+  padding-right: var(--space-1);
+}
+
+.hero__top .brand {
+  text-shadow: 0 1px 12px rgb(11 11 13 / 0.6);
+}
+
+/* text pages (legal, about, notices) */
+.page-bar {
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  align-items: center;
+  background: rgb(11 11 13 / 0.72);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: var(--space-6);
+  justify-content: space-between;
+  padding: var(--space-2) var(--spacing-gutter);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.page-bar__nav {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.page-bar__nav a {
+  align-items: center;
+  color: var(--text-soft);
+  display: inline-flex;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  min-height: var(--hit-min);
+  text-decoration: none;
+  transition: color var(--dur-press) ease-out;
+}
+
+.page-bar__nav a:hover {
+  color: var(--text);
+}
+
+.notice-page {
+  color: var(--text-soft);
+  margin: 0 auto;
+  max-width: 72ch;
+  padding: var(--space-12) var(--spacing-gutter) var(--space-24);
+}
+
+.notice-page__title {
+  color: var(--text);
+  font-family: var(--font-display-stack);
+  font-size: var(--text-3xl);
+  font-stretch: 80%;
+  font-weight: 800;
+  line-height: 1;
+  margin: 0 0 var(--space-6);
+  text-transform: uppercase;
+}
+
+.notice-page__body {
+  font: inherit;
+  line-height: 1.65;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+@media (min-width: 1024px) {
+  .page-bar {
+    padding-inline: var(--space-10);
+  }
+}
+
 .site__foot {
   border-top: 1px solid var(--border);
   color: var(--text-faint);
@@ -1241,9 +1339,14 @@
   width: 100%;
 }
 
+/* wger drawings are dark line art on white (PNG or JPG). Show them as drawn, on a light
+   tile, and multiply so their own white background disappears into it. */
+.thumb[data-kind="drawing"] {
+  background: var(--text);
+}
+
 .thumb[data-kind="drawing"] img {
-  filter: invert(1);
-  mix-blend-mode: lighten;
+  mix-blend-mode: multiply;
   object-fit: contain;
   padding: 4px;
 }
@@ -1419,14 +1522,40 @@
 
 /* the drawing is inverted, so it has no background of its own: the page shows through */
 .detail__image {
-  background: transparent;
+  background: var(--text);
   border-radius: var(--radius);
-  filter: invert(1);
-  max-height: 240px;
-  mix-blend-mode: lighten;
+  max-height: 260px;
   object-fit: contain;
-  padding: var(--space-3);
+  padding: var(--space-4);
   width: 100%;
+}
+
+/* placeholder lines while the how-to steps load */
+.steps-skeleton {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.steps-skeleton li {
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+  background: var(--color-photo-placeholder);
+  border-radius: var(--radius-xs);
+  height: 1rem;
+}
+
+.steps-skeleton li:nth-child(2) { width: 88%; }
+.steps-skeleton li:nth-child(3) { width: 94%; }
+.steps-skeleton li:nth-child(4) { width: 62%; }
+
+@keyframes skeleton-pulse {
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steps-skeleton li { animation: none; }
 }
 
 .detail__steps {
@@ -1558,6 +1687,11 @@
   padding: var(--space-6);
   place-items: center;
   text-align: center;
+}
+
+.app-status-brand {
+  justify-self: center;
+  margin-bottom: var(--space-6);
 }
 
 .app-status-panel {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageBar } from "@/components/planner/site-frame";
 
 export const metadata = {
   title: "About | FitSplit",
@@ -7,23 +8,15 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <div className="about-page">
-      <header className="about-header">
-        <Link href="/" className="about-brand" aria-label="FitSplit home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/new_logo.png" alt="FitSplit" width="52" height="22" />
-          <span>FitSplit</span>
-        </Link>
-        <Link href="/" className="about-back">
-          Back to home
-        </Link>
-      </header>
+      <PageBar />
 
       <main className="about-shell">
         <h1 className="about-h1">About FitSplit</h1>
         <div className="about-body">
           <p>
-            FitSplit helps you choose a workout plan and pick your own exercises for each muscle.
-            There is no account; your picks stay in your browser.
+            FitSplit works like a personal trainer in your pocket. Answer three questions and it builds
+            your routine, with the exercises, sets, reps and rest for every session. There is no account;
+            your answers stay in your browser.
           </p>
           <p>
             FitSplit is owned and operated by{" "}
@@ -57,43 +50,6 @@ export default function AboutPage() {
           background: var(--bg);
           color: var(--text);
         }
-        .about-header {
-          align-items: center;
-          border-bottom: 1px solid var(--border);
-          background: var(--surface-glass);
-          backdrop-filter: blur(16px);
-          -webkit-backdrop-filter: blur(16px);
-          display: flex;
-          gap: var(--space-6);
-          justify-content: space-between;
-          padding: var(--space-4) clamp(var(--space-5), 5vw, var(--space-12));
-          position: sticky;
-          top: 0;
-          z-index: 20;
-        }
-        .about-brand {
-          align-items: center;
-          color: var(--text);
-          display: inline-flex;
-          font-weight: 800;
-          font-size: var(--text-md);
-          gap: var(--space-2);
-          text-decoration: none;
-        }
-        .about-brand img {
-          display: block;
-          height: auto;
-          width: 52px;
-        }
-        .about-back {
-          color: var(--text-soft);
-          font-size: var(--text-sm);
-          text-decoration: none;
-          transition: color var(--fast);
-        }
-        .about-back:hover {
-          color: var(--text);
-        }
         .about-page :focus-visible {
           outline: 2px solid var(--brand);
           outline-offset: 2px;
@@ -102,11 +58,16 @@ export default function AboutPage() {
         .about-shell {
           margin: 0 auto;
           max-width: 68ch;
-          padding: var(--space-20) var(--space-5) var(--space-24);
+          padding: var(--space-16) var(--spacing-gutter) var(--space-24);
         }
         .about-h1 {
           margin: 0 0 var(--space-6);
-          font-size: var(--text-3xl);
+          font-family: var(--font-display-stack);
+          font-size: clamp(2.25rem, 6vw, 3.5rem);
+          font-stretch: 80%;
+          font-weight: 800;
+          line-height: 0.95;
+          text-transform: uppercase;
         }
         .about-body {
           color: var(--text-soft);
@@ -131,14 +92,6 @@ export default function AboutPage() {
         }
         .about-body a:hover {
           color: var(--brand-strong);
-        }
-        @media (max-width: 480px) {
-          .about-header {
-            gap: var(--space-3);
-          }
-          .about-brand span {
-            display: none;
-          }
         }
       `}</style>
     </div>

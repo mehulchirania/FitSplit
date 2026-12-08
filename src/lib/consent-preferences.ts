@@ -3,7 +3,7 @@
  * diagnostics (Sentry browser SDK + masked session replay). Off unless the user opted in.
  * This flag is the per-device switch the SDK reads at start-up.
  */
-export const DIAGNOSTICS_STORAGE_KEY = "fitsplit-diagnostics-consent";
+const DIAGNOSTICS_STORAGE_KEY = "fitsplit-diagnostics-consent";
 
 export function readDiagnosticsConsent(): boolean {
   try {

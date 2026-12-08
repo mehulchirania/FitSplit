@@ -8,6 +8,7 @@ import { DAY_PHOTO, PLAN_PHOTO } from "@/lib/photos";
 import { useSaved } from "@/lib/store";
 import { nextDay } from "@/lib/trainer";
 import { BOXES, PLANS, type Plan } from "@/lib/plans";
+import { Brand } from "@/components/planner/site-frame";
 import { Photo } from "./photo";
 
 /** Step 2: which day of the plan. The day after the one last opened is suggested. */
@@ -33,6 +34,7 @@ export function DayPicker({ plan }: { plan: Plan }) {
             <Link href="/" className="round-btn" aria-label="All plans">
               <ChevronLeft size={22} />
             </Link>
+            <Brand className="hero__brand" />
           </div>
           <div className="hero__text">
             <p className="hero__kicker">{plan.frequency}</p>

@@ -6,7 +6,7 @@ import * as Sentry from "@sentry/nextjs";
 import { readDiagnosticsConsent } from "@/lib/consent-preferences";
 
 // Client diagnostics are optional processing: they run only if the user opted in
-// (signup checkbox or the Data Rights page). Nothing is sent from the browser otherwise.
+// on the Data Rights page. Nothing is sent from the browser otherwise.
 const diagnosticsOptIn = readDiagnosticsConsent();
 
 // Required for Sentry to instrument client-side navigations (Next.js 15+)

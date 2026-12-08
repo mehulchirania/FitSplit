@@ -2,57 +2,49 @@
 
 **Version {{VERSION}} · Last updated {{LAST_UPDATED}}**
 
-These Terms govern your use of FitSplit, a free workout app with training plans, an exercise library and a personal training log (the "Service"). FitSplit is operated by {{OPERATOR_NAME}} ({{OPERATOR_LEGAL_FORM}}), registered at {{OPERATOR_ADDRESS}} ("FitSplit", "we", "us"). By creating an account or using the Service you agree to these Terms and to the Privacy Notice.
+These Terms govern your use of FitSplit, a free app that builds workout routines and guides you through them (the "Service"). FitSplit is operated by {{OPERATOR_NAME}} ({{OPERATOR_LEGAL_FORM}}), registered at {{OPERATOR_ADDRESS}} ("FitSplit", "we", "us"). By using the Service you agree to these Terms. The [Privacy Notice](/privacy) explains how data is handled.
 
 ## 1. The Service
 
-FitSplit lets you follow workout programs, swap exercises, log sets, body weight, macros and activities, view progress, and download or delete your data. The Service is free. It has no paid plans, no gyms and no trainers. We may change, add or remove features, and may stop the Service, with reasonable notice where we can.
+FitSplit asks three questions (goal, days a week, equipment), picks a training split, and gives you each session's exercises with sets, reps, rest and coaching notes. You can swap exercises, use the rest timer and look up exercises. There is no account, no sign-in and no logging of your workouts. The Service is free, has no paid plans, and shows no advertising. We may change, add or remove features, or stop the Service, with reasonable notice where we can.
 
 ## 2. Who can use FitSplit
 
-You must be 18 or older to open an account yourself. If you are under 18, a parent or legal guardian must consent when you sign up, as described in the Privacy Notice, and must agree to these Terms on your behalf. We may suspend or delete an under-18 account if guardian consent cannot be confirmed.
+FitSplit is meant for adults. If you are under 18, use it only with the permission and supervision of a parent or legal guardian, who accepts these Terms for you.
 
-## 3. Your account
+## 3. Your device and your data
 
-Give accurate information, choose a PIN that is hard to guess, keep it private, and tell us promptly at {{CONTACT_EMAIL}} if you think someone else has accessed your account. You are responsible for activity under your account unless it results from our failure to use reasonable security. One account is for one person.
+Your answers, swaps and progress are stored only in your browser on your device. We do not hold a copy and cannot recover them. Clearing site data, switching browser or device, or using private browsing will reset them.
 
 ## 4. Health and safety
 
-FitSplit is not a medical service. Exercise carries a risk of injury. Read the Health and Fitness Disclaimer before you train, and speak to a qualified professional if you have any health concern. You use the workouts, nutrition figures and other content at your own risk.
+FitSplit is not a medical service and is not a substitute for a qualified trainer or doctor. Exercise carries a risk of injury. Read the [Health and Fitness Disclaimer](/health-disclaimer) before you train, and speak to a qualified professional if you have any health concern. You use the routines, doses and other content at your own risk.
 
-## 5. Your content and data
+## 5. Our content
 
-You own the data you put into FitSplit (logs, notes, photo). You give us a limited licence to store and process it only to run the Service for you, as described in the Privacy Notice. We do not sell it or use it for advertising. You can download or delete it at any time in Settings.
+The routines, coaching logic, design, code and brand are ours or our licensors'. You may use them for your own personal, non-commercial training and share links to sessions. Do not copy, resell or scrape them. Photos are from Unsplash under the Unsplash licence; exercise data and drawings are from wger under their licences, credited on the [Exercise data](/exercise-data-notice) page.
 
-## 6. Our content
+## 6. Acceptable use
 
-The workout plans, exercise library, design, code and brand are ours or our licensors'. You may use them personally and non-commercially within the app. Do not copy, resell or scrape them. Exercise tutorial videos belong to their owners and are shown through YouTube.
+Follow the [Acceptable Use Policy](/acceptable-use). In short: no unlawful use, no attacks on the Service, and no automated bulk access.
 
-## 7. Acceptable use
+## 7. Disclaimers
 
-Follow the Acceptable Use Policy. In short: no unlawful use, no attacks on the Service or other people's accounts, no automated bulk access, no impersonation.
+The Service is provided "as is" and "as available". We do not promise that it will be uninterrupted or error free, that every exercise or picture is right for you, or that it will give you any particular fitness result. Nothing here excludes liability that cannot lawfully be excluded.
 
-## 8. Suspension and ending
+## 8. Limitation of liability
 
-You can stop using FitSplit and delete your account at any time. We may suspend or end access if you break these Terms, endanger the Service or other users, or the law requires it. We will tell you why where we can.
+To the extent the law allows, FitSplit and {{OPERATOR_NAME}} are not liable for indirect or consequential loss, loss of data stored on your device, or injury from exercise, and our total liability for any claim relating to the free Service is limited to INR 1,000.
 
-## 9. Disclaimers
+## 9. Changes to these Terms
 
-The Service is provided "as is" and "as available". We do not promise that it will be uninterrupted or error free, or that it will give you any particular fitness result. Nothing here excludes liability that cannot lawfully be excluded.
+We version these Terms (see the top of the page). If we change them materially, the version and date above change. Continuing to use the Service after a change means you accept it.
 
-## 10. Limitation of liability
-
-To the extent the law allows, FitSplit and {{OPERATOR_NAME}} are not liable for indirect or consequential loss, loss of data you did not back up, or injury from exercise, and our total liability for any claim relating to the free Service is limited to INR 1,000. Download your data if it matters to you.
-
-## 11. Changes to these Terms
-
-We version these Terms (see the top of the page). If we change them materially we will tell you in the app and, where the law requires, ask you to accept them again. Continuing to use the Service after notice means you accept the update.
-
-## 12. Governing law and disputes
+## 10. Governing law and disputes
 
 These Terms are governed by the laws of India. Courts at {{JURISDICTION_CITY}}, India have exclusive jurisdiction, without affecting any consumer rights you have to go to another forum.
 
-## 13. Grievance Officer and contact
+## 11. Grievance Officer and contact
 
 Under the Information Technology Act, 2000 and the DPDP Act, 2023:
 

@@ -2,11 +2,11 @@
 
 **Version {{VERSION}} · Last updated {{LAST_UPDATED}}**
 
-FitSplit is a workout-planning and logging app. It is not a medical provider, doctor, dietitian, physiotherapist or emergency service, and it does not replace professional advice.
+FitSplit is a workout app that suggests routines and guides you through them. It is not a medical provider, doctor, dietitian, physiotherapist or emergency service, and it does not replace professional advice.
 
 ## 1. No medical advice
 
-Workout plans, exercise descriptions and videos, progress charts, body-weight and macro figures, and any other content are for general fitness information only. They are not medical advice, diagnosis, treatment or rehabilitation, and are not tailored to your health.
+Routines, sets, reps and rest times, coaching notes, exercise descriptions and drawings, and any other content are for general fitness information only. They are not medical advice, diagnosis, treatment or rehabilitation. The routine is built from three answers (goal, days and equipment) and knows nothing about your health, injuries or fitness level.
 
 ## 2. Check with a professional first
 
@@ -22,13 +22,13 @@ Speak to a qualified healthcare professional before starting or changing an exer
 
 Strength training and cardio can cause injury. Warm up, use a weight you can control, use correct form, and train with a spotter where appropriate. Stop at once and seek help if you feel pain, dizziness, chest discomfort or unusual breathlessness. In an emergency call your local emergency number (112 in India).
 
-## 4. Nutrition and body-weight numbers
+## 4. Adjust it to you
 
-Macro targets and calorie figures are estimates, often based on what you type in. They may not suit you. Do not use FitSplit to pursue extreme weight loss or restrictive diets. Contact a registered dietitian if you are unsure.
+The suggested sets, reps and rest are starting points, not prescriptions. Reduce the load or volume, swap an exercise, or skip it if it hurts or does not suit your body. A good coach would do the same.
 
-## 5. Your health notes
+## 5. Nothing is monitored
 
-Any injury or medical notes you add are optional, are stored only for you, and are not reviewed by anyone at FitSplit. Nobody monitors them or will contact you about them. Do not rely on FitSplit to track a health condition.
+FitSplit does not record your workouts, how you felt or any health information, and nobody at FitSplit watches how you train. Do not rely on it to track a health condition or your recovery from an injury.
 
 ## 6. Results and responsibility
 

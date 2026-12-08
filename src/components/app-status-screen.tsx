@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Brand } from "@/components/planner/site-frame";
 
 type StatusAction = {
   label: string;
@@ -46,6 +47,7 @@ export function AppStatusScreen({
   return (
     <main className="app-status-screen" role="status">
       <div className="app-status-panel">
+        <Brand className="app-status-brand" />
         {code && <span className="app-status-code">{code}</span>}
         {eyebrow && <p className="app-status-eyebrow">{eyebrow}</p>}
         <h1 className="app-status-title">{title}</h1>
