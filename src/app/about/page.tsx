@@ -22,8 +22,8 @@ export default function AboutPage() {
         <h1 className="about-h1">About FitSplit</h1>
         <div className="about-body">
           <p>
-            FitSplit is a workout app: proven training plans, an exercise library, and a simple log
-            for every set, so you can train with structure and see your progress.
+            FitSplit helps you choose a workout plan and pick your own exercises for each muscle.
+            There is no account; your picks stay in your browser.
           </p>
           <p>
             FitSplit is owned and operated by{" "}

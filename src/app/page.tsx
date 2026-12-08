@@ -1,13 +1,11 @@
-import { redirect } from "next/navigation";
-import "./landing.css";
-import { LandingPageClient } from "@/components/landing/landing-page-client";
-import { getCurrentUser } from "@/lib/auth";
+import { Home } from "@/components/planner/home";
+import { SiteFrame } from "@/components/planner/site-frame";
+import { exerciseIndex } from "@/lib/catalog";
 
-export default async function Home() {
-  const currentUser = await getCurrentUser();
-  if (currentUser) {
-    redirect("/member");
-  }
-
-  return <LandingPageClient />;
+export default function HomePage() {
+  return (
+    <SiteFrame>
+      <Home index={exerciseIndex} />
+    </SiteFrame>
+  );
 }

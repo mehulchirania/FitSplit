@@ -1,21 +1,11 @@
-/* Base tokens, resets, app shell, shared layout primitives.
-   Split mechanically from app/globals.css; preserve import order in app/layout.tsx. */
-
-/* ============================================================================
-   FITSPLIT DESIGN TOKENS — single source of truth.
-
-   Concept: "the training log at night." Near-black paper and graphite ink carry
-   the interface; the lime (#C8F135) behaves like a highlighter — it marks what
-   happened today. FitSplit is dark-only: there is no light theme, no theme
-   toggle and no prefers-color-scheme branch. The palette lives in this one
-   block; every other stylesheet reads it through var().
-
-   Scales are fixed. Do not introduce new spacing, radius, or type values —
-   extend the scale here instead.
-   ========================================================================= */
+/* Night gym: base layer and reset.
+   Colours come only from design/tokens.css (generated from design/tokens.json). This file
+   maps them to the short names the app and the legal pages read; it holds no hex values. */
 
 :root {
-  /* ---- spacing: 4px base. the only permitted spacing values ---- */
+  color-scheme: dark;
+
+  /* ---- spacing: 4px base ---- */
   --space-0: 0;
   --space-1: 4px;
   --space-2: 8px;
@@ -30,111 +20,69 @@
   --space-20: 80px;
   --space-24: 96px;
 
-  /* ---- type scale: 11 steps. tuned for dense operational data ---- */
-  --text-2xs: 0.6875rem;  /* 11px — table meta, timestamps */
-  --text-xs: 0.75rem;     /* 12px — labels, eyebrows */
-  --text-sm: 0.8125rem;   /* 13px — secondary body, table cells */
-  --text-base: 0.9375rem; /* 15px — default body */
-  --text-md: 1rem;        /* 16px — emphasised body, inputs */
-  --text-lg: 1.125rem;    /* 18px — card titles */
-  --text-xl: 1.3125rem;   /* 21px — section headings */
-  --text-2xl: 1.625rem;   /* 26px — page titles */
-  --text-3xl: 2rem;       /* 32px — screen titles */
-  --text-4xl: 2.5rem;     /* 40px — hero secondary */
-  --text-5xl: 3.25rem;    /* 52px — hero display */
+  /* ---- type ---- */
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  --text-5xl: 4rem;
 
-  --leading-tight: 1.15;
-  --leading-snug: 1.35;
-  --leading-normal: 1.55;
-  --leading-relaxed: 1.7;
+  --leading-tight: 1.05;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
 
   --tracking-tight: -0.02em;
   --tracking-normal: 0;
   --tracking-wide: 0.04em;
-  --tracking-caps: 0.08em;  /* eyebrows / all-caps labels */
+  --tracking-caps: 0.08em;
 
-  /* ---- radius: 4 steps. 'pill' is the only uncapped value ---- */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius: 14px;
-  --radius-lg: 20px;
-  --radius-pill: 999px;
+  /* ---- radius: pills for controls, lg/xl for cards ---- */
+  --radius-xs: var(--primitive-radius-sm);
+  --radius-sm: var(--primitive-radius-md);
+  --radius: var(--primitive-radius-lg);
+  --radius-lg: var(--primitive-radius-xl);
+  --radius-pill: var(--primitive-radius-full);
 
   /* ---- motion ---- */
-  --fast: 140ms cubic-bezier(0.4, 0, 0.2, 1);
-  --medium: 260ms cubic-bezier(0.4, 0, 0.2, 1);
-  --slow: 440ms cubic-bezier(0.16, 1, 0.3, 1);
-  --spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: var(--primitive-easing-spring);
+  --ease-out: var(--primitive-easing-spring);
+  --dur-press: var(--primitive-duration-press);
+  --dur-fast: var(--primitive-duration-fast);
+  --dur-step: var(--primitive-duration-step);
+  --fast: var(--dur-fast) ease-out;
 
-  /* ---- app shell (member area) ---- */
-  /* The signed-in app uses the platform's own UI face: it ships optical sizing
-     and tracking tables, and it reads as native on every device. */
-  --font-app: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-    "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", sans-serif;
-  --tabbar-height: 56px;
-  --hit-min: 44px;  /* smallest permitted tap target */
+  /* ---- faces ---- */
+  --font-app: var(--primitive-font-body);
+  --font-display-stack: var(--primitive-font-display);
+  --font-inter: var(--font-app);
+  --font-archivo: var(--font-display-stack);
+  --hit-min: 44px;
 
-  /* ---- breakpoints (reference — the only four permitted) ----
-     480px  phone
-     768px  tablet / stacked
-     1024px laptop / sidebar appears
-     1280px desktop / full width
-     ------------------------------------------------------------ */
-}
-
-/* ---------------------------------------------------------------------------
-   PALETTE — "the floor at night". Lime is legible on near-black, so it serves
-   as both fill and foreground.
-   --------------------------------------------------------------------------- */
-:root {
-  color-scheme: dark;
-
-  --bg: #0A0A0A;
-  --bg-elevated: #161616;
-  --bg-subtle: #1E1E1E;
-  --bg-muted: #262626;
-
-  /* Ratios below are measured against --bg (#0A0A0A), not estimated. */
-  --text: #F5F5F5;        /* 18.10:1 */
-  --text-soft: #A1A1A1;   /*  7.66:1 — raised from #888888, which failed AA */
-  --text-faint: #808080;  /*  5.01:1 on --bg, 4.58:1 on --bg-elevated. Faint text
-                             mostly sits on CARDS, so the card figure is the one
-                             that has to clear 4.5 — #7A7A7A passed on the page
-                             (4.61) but failed on cards (4.22). Do not darken.
-                             Originally #555555 (2.15:1). */
-
-  --border: rgba(255,255,255,.10);  /* decorative dividers — low contrast intended */
-  --border-strong: rgba(255,255,255,.34); /* 3.02:1 on page, 3.11:1 on card —
-                              WCAG 1.4.11 for input borders and meaningful UI
-                              boundaries. Was .18, which measured 1.64:1. */
-
-  --brand: #C8F135;
-  --brand-strong: #D6F65E;
-  --brand-soft: rgba(200,241,53,.12);
-
-  --accent: #C8F135;
-  --accent-soft: rgba(200,241,53,.16);
-
-  --primary: #C8F135;
-  --primary-foreground: #0A0A0A;
-
-  --success: #5FBF62;
-  --success-soft: rgba(95,191,98,.14);
-  --warning: #F5A623;
-  --warning-soft: rgba(245,166,35,.14);
-  --danger: #F26359;
-  --danger-soft: rgba(242,99,89,.14);
-  --info: #6BA8F5;
-  --info-soft: rgba(107,168,245,.14);
-
-  --surface-glass: rgb(22 22 22 / 0.72);
-  --surface-glass-strong: rgb(22 22 22 / 0.88);
-
-  --shadow-soft: 0 2px 8px rgba(0,0,0,.40);
-  --shadow: 0 8px 32px rgba(0,0,0,.55);
-  --shadow-glow: 0 4px 20px rgba(200,241,53,.18);
-  --scrim: rgb(0 0 0 / 0.62);
+  /* ---- short colour names (all from tokens) ---- */
+  --bg: var(--color-background);
+  --bg-elevated: var(--color-surface);
+  --bg-subtle: var(--color-surface-raised);
+  --bg-muted: var(--primitive-color-ink-700);
+  --text: var(--color-foreground);
+  --text-soft: var(--color-muted-foreground);
+  --text-faint: var(--color-faint-foreground);
+  --border: var(--color-border);
+  --border-strong: var(--color-border-strong);
+  --brand: var(--color-primary);
+  --brand-strong: var(--color-primary-pressed);
+  --tint: var(--color-primary);
+  --tint-fill: var(--color-primary);
+  --tint-soft: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  --surface-glass: color-mix(in srgb, var(--color-background) 78%, transparent);
+  --shadow: var(--primitive-shadow-lift);
+  --scrim: rgb(0 0 0 / 0.6);
 }
 
 * {
@@ -144,52 +92,17 @@
 
 html {
   background: var(--bg);
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  min-height: 100dvh;
-  /* Flat. The three tinted radial blobs that used to live here are the single
-     most recognisable "AI landing page" tell, and they muddied every light
-     surface stacked on top of them. Depth comes from the paper/card step and
-     the shadow scale instead. */
   background: var(--bg);
   color: var(--text);
-  /* var(--font-inter) is the next/font-loaded Inter (layout.tsx); the literal
-     "Inter" only ever matched a locally-installed copy, so most Windows users
-     silently fell through to Segoe UI (docs/14 UI walkthrough, fonts finding). */
-  font-family:
-    var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-app);
+  line-height: var(--leading-normal);
+  margin: 0;
+  min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color var(--slow), color var(--slow);
-  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
-}
-
-/* Display typeface — Archivo. A grotesque with signage/scoreboard bones, which
-   is where strength training actually lives (meet boards, plate markings, rack
-   numbering). Replaces DM Sans, whose rounded friendliness read as generic
-   startup and fought the precision of the data underneath. */
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-archivo), "Archivo", var(--font-inter), "Inter", system-ui, sans-serif;
-  letter-spacing: var(--tracking-tight);
-  line-height: var(--leading-tight);
-}
-
-/* This product is numbers first — loads, reps, percentages, dates, money.
-   Lining tabular figures stop columns from shifting as values change and are
-   the cheapest thing that makes an interface feel like an instrument. */
-table,
-input[type="number"],
-[data-numeric] {
-  font-variant-numeric: tabular-nums lining-nums;
 }
 
 a {
@@ -199,8 +112,7 @@ a {
 
 button,
 input,
-select,
-textarea {
+select {
   font: inherit;
   touch-action: manipulation;
 }
@@ -213,376 +125,6 @@ svg {
   flex: 0 0 auto;
 }
 
-.brand-logo-mark {
-  display: inline-grid;
-  flex: 0 0 auto;
-}
-
-.brand-logo-mark img {
-  display: block;
-  grid-area: 1 / 1;
-  object-fit: cover;
-}
-
-.app-shell {
-  min-height: 100vh;
-  min-height: 100dvh;
-}
-
-.topbar {
-  align-items: center;
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
-  background: color-mix(in srgb, var(--bg-elevated) 75%, transparent);
-  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
-  border-radius: 999px;
-  box-shadow: var(--shadow-soft);
-  display: grid;
-  gap: var(--space-4);
-  grid-template-columns: auto 1fr auto;
-  padding: var(--space-2) clamp(16px, 3vw, 32px);
-  position: sticky;
-  top: 16px;
-  margin: 0 auto 20px;
-  max-width: 1200px;
-  width: calc(100% - 32px);
-  transition: box-shadow var(--medium), background-color var(--slow), transform 280ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms ease;
-  z-index: 50;
-}
-
-.topbar-hidden {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(calc(-100% - 18px));
-}
-
-.topbar-left {
-  align-items: center;
-  display: inline-flex;
-  gap: 8px;
-  min-width: 0;
-}
-
-.topbar-actions {
-  align-items: center;
-  display: flex;
-  gap: 8px;
-  margin-left: auto;
-}
-
-/* Was max-width: 560px — remapped to the canonical 480px (phone tier). Only
-   affects .topbar and .brand-text strong, a deep-mobile tightening with no
-   grid/column-count change, so the 80px shift is low-risk. */
-@media (max-width: 480px) {
-  .topbar {
-    gap: var(--space-2);
-    padding: var(--space-1) var(--space-3);
-    top: 8px;
-    width: calc(100% - 16px);
-  }
-}
-
-.brand {
-  align-items: center;
-  display: inline-flex;
-  gap: 10px;
-  min-width: max-content;
-}
-
-.brand-icon-wrap {
-  border-radius: 12px;
-  height: 40px;
-  overflow: hidden;
-  width: 94px;
-}
-
-.brand-icon {
-  border: none !important;
-  border-radius: 12px;
-  box-shadow: 0 8px 22px color-mix(in srgb, var(--brand) 18%, transparent);
-  display: block;
-  height: 40px;
-  object-fit: contain;
-  width: 94px;
-}
-
-.avatar {
-  align-items: center;
-  background: linear-gradient(135deg, var(--text), color-mix(in srgb, var(--text) 72%, var(--brand)));
-  border-radius: 10px;
-  color: var(--bg);
-  display: inline-flex;
-  font-size: var(--text-xs);
-  font-weight: 850;
-  height: 36px;
-  justify-content: center;
-  width: 36px;
-}
-
-.brand strong,
-.brand small {
-  display: block;
-}
-
-.brand small {
-  color: var(--text-soft);
-}
-
-.brand small {
-  font-size: var(--text-xs);
-  margin-top: 2px;
-}
-
-.button {
-  align-items: center;
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  display: inline-flex;
-  font-size: var(--text-sm);
-  font-weight: 760;
-  justify-content: center;
-  min-height: var(--space-10);
-  padding: var(--space-2) var(--space-4);
-  transition:
-    background-color var(--medium),
-    border-color var(--medium),
-    color var(--medium),
-    box-shadow var(--medium),
-    transform var(--spring);
-}
-
-.button:hover:not(:disabled) {
-  transform: translateY(-2px);
-}
-
-.button:active:not(:disabled) {
-  transform: translateY(0) scale(0.97);
-  transition-duration: 80ms;
-}
-
-/* Shared disabled state for every .button variant. Was duplicated verbatim
-   in 02-shared-components.css and 16-ux-improvements.css; consolidated here. */
-.button:disabled,
-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-  transform: none;
-}
-
-.home,
-.page {
-  animation: page-in 520ms var(--slow) both;
-  margin: 0 auto;
-  max-width: 1240px;
-  padding: var(--space-8) clamp(18px, 4vw, 56px) var(--space-16);
-}
-
-.dashboard-header {
-  align-items: stretch;
-  display: grid;
-  gap: 20px;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.78fr);
-  margin-bottom: 20px;
-}
-
-.header-copy {
-  align-content: center;
-  min-height: 260px;
-}
-
-.compact-header .header-copy {
-  min-height: 190px;
-}
-
-.eyebrow {
-  color: var(--brand);
-  font-size: var(--text-xs);
-  font-weight: 850;
-  letter-spacing: 0;
-  margin: 0 0 10px;
-  text-transform: uppercase;
-}
-
-h1,
-h2,
-h3,
-h4,
-p {
-  margin-top: 0;
-}
-
-/* Single global heading scale — the only place h1-h4 font-size is set for
-   plain elements. Every other file that used to declare a competing bare
-   h1/h2/h3 rule (00, 03, and two media queries in 02) has had that
-   declaration deleted; this is the one source of truth. A legal/settings
-   page's bare <h1> now renders at 32px instead of the old ~93px max.
-   Marketing pages that genuinely need a huge display headline use an
-   explicit class (e.g. `.lp-hero__title`) instead of the bare element. */
-h1 {
-  font-size: var(--text-3xl);
-  letter-spacing: var(--tracking-tight);
-  line-height: var(--leading-tight);
-  margin-bottom: var(--space-4);
-}
-
-/* The dashboard/hero band is the one place a bare h1 is deliberately larger
-   than the base scale — it is the page's single display headline, scoped to
-   its container rather than the global element, so it does not leak into
-   tables, dialogs, or settings pages. */
-.dashboard-header h1 {
-  font-size: clamp(var(--text-3xl), 3.5vw, var(--text-5xl));
-  line-height: var(--leading-tight);
-}
-
-h2 {
-  font-size: var(--text-2xl);
-  letter-spacing: var(--tracking-normal);
-}
-
-h3 {
-  font-size: var(--text-xl);
-  letter-spacing: var(--tracking-normal);
-}
-
-h4 {
-  font-size: var(--text-lg);
-  letter-spacing: var(--tracking-normal);
-}
-
-p {
-  color: var(--text-soft);
-  line-height: 1.62;
-}
-
-.header-copy > p:not(.eyebrow) {
-  font-size: var(--text-md);
-  max-width: 640px;
-}
-
-.toolbar,
-.quick-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-/* ── Button system ────────────────────────────────────────────────────────
-   .button (above) is the shared chrome — size, radius, transition. Variants
-   below only set fill/border/text + interaction states.
-
-   .button-primary was previously `background: linear-gradient(var(--brand)...)`
-   — a gradient on the product's most-clicked control read as a different
-   shape from the rest of the system. Per the design contract, the primary
-   button is a flat lime fill with near-black text; --primary /
-   --primary-foreground already encode exactly that. */
-.button-primary {
-  background: var(--primary);
-  border-color: transparent;
-  color: var(--primary-foreground);
-  box-shadow: var(--shadow-soft);
-  letter-spacing: var(--tracking-wide);
-}
-
-.button-primary:hover:not(:disabled) {
-  box-shadow: var(--shadow-glow);
-}
-
-.button-primary:active:not(:disabled) {
-  box-shadow: var(--shadow-soft);
-}
-
-.button-primary:focus-visible {
-  box-shadow: var(--shadow-soft), 0 0 0 3px color-mix(in srgb, var(--brand) 40%, transparent);
-  outline: none;
-}
-
-.button-primary:disabled {
-  box-shadow: none;
-}
-
-.button-secondary {
-  background: var(--bg-elevated);
-  border-color: var(--border);
-  color: var(--text);
-  box-shadow: var(--shadow-soft);
-}
-
-.button-secondary:hover:not(:disabled) {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow);
-}
-
-.button-secondary:active:not(:disabled) {
-  box-shadow: var(--shadow-soft);
-}
-
-.button-secondary:focus-visible {
-  border-color: var(--brand);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 28%, transparent);
-  outline: none;
-}
-
-/* Canonical card treatment. .member-progress-history-card and
-   .odp-section-card (16-ux-improvements.css) used to redeclare this exact
-   background/border/radius/shadow block verbatim; folded in here and
-   trimmed to their additive properties only. */
-.summary-panel,
-.list-panel,
-.form-panel {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-soft);
-  transition:
-    background-color var(--slow),
-    border-color var(--medium),
-    box-shadow var(--medium),
-    transform var(--spring);
-}
-
-.summary-panel,
-.list-panel {
-  overflow: hidden;
-}
-
-.summary-panel,
-.form-panel {
-  padding: var(--space-5);
-}
-
-.content-grid,
-.catalog-grid {
-  display: grid;
-  gap: 14px;
-}
-
-.panel-title svg {
-  color: var(--brand);
-  height: 16px;
-  width: 16px;
-}
-
-/* .panel-title and .panel-title h2 used to be redeclared with drifting
-   padding/gap values in 03-visual-refresh.css and 16-ux-improvements.css
-   (14x16 / 16x18 / 16x20 padding, three different gaps). Consolidated here
-   as the single structural definition — the padding/gap actually rendered
-   (16-ux-improvements.css loaded last) is preserved as the canonical value.
-   03-visual-refresh.css keeps only its additive glass background/border-color;
-   16-ux-improvements.css's duplicate block has been deleted. */
-.panel-title {
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  gap: var(--space-3);
-  justify-content: space-between;
-  padding: var(--space-4) var(--space-5);
-  margin-bottom: 0;
-}
-
-.panel-title h2 {
-  align-items: center;
-  display: flex;
-  font-weight: 800;
-  gap: var(--space-2);
-  margin: 0;
+::selection {
+  background: var(--tint-soft);
 }

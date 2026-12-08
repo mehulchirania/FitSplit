@@ -1,6 +1,6 @@
-const CACHE_NAME = "fitsplit-pwa-v9";
+const CACHE_NAME = "fitsplit-pwa-v12";
 const APP_SHELL = [
-  "/manifest.json?v=11",
+  "/manifest.json?v=12",
   "/new_logo.png",
   "/icon-512.png?v=11",
   "/android-chrome-192x192.png?v=11",

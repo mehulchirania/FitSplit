@@ -3,7 +3,7 @@ import { AppStatusScreen } from "@/components/app-status-screen";
 export default function NotFound() {
   return (
     <AppStatusScreen
-      body="The page you are looking for is not available in this workspace."
+      body="The page you are looking for does not exist."
       code="404"
       eyebrow="Not found"
       primaryAction={{ label: "Go home", href: "/" }}

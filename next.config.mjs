@@ -40,6 +40,10 @@ const nextConfig = {
       }
     ]
   },
+  // The signed-in app is gone; old bookmarks and installed shortcuts land on the plan chooser.
+  async redirects() {
+    return ["/member/:path*", "/profile", "/signup"].map((source) => ({ source, destination: "/", permanent: false }));
+  },
   async headers() {
     return [
       {

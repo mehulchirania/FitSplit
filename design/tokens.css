@@ -1,0 +1,120 @@
+/* Design Tokens - Auto-generated */
+/* Do not edit directly - modify tokens.json instead */
+
+/* === PRIMITIVES === */
+:root {
+  --primitive-color-ink-50: #F5F5F7;
+  --primitive-color-ink-100: #E6E6EA;
+  --primitive-color-ink-300: #A9A9B4;
+  --primitive-color-ink-400: #8A8A96;
+  --primitive-color-ink-500: #62626E;
+  --primitive-color-ink-600: #3B3B44;
+  --primitive-color-ink-700: #2C2C33;
+  --primitive-color-ink-800: #202026;
+  --primitive-color-ink-850: #18181C;
+  --primitive-color-ink-900: #121215;
+  --primitive-color-ink-950: #0B0B0D;
+  --primitive-color-ember-300: #FFB27A;
+  --primitive-color-ember-400: #FF9A52;
+  --primitive-color-ember-500: #FF8A3D;
+  --primitive-color-ember-600: #E8701F;
+  --primitive-color-ember-950: #1F0D02;
+  --primitive-color-red-400: #FF6B5E;
+  --primitive-color-green-400: #4CD483;
+  --primitive-spacing-0: 0;
+  --primitive-spacing-1: 0.25rem;
+  --primitive-spacing-2: 0.5rem;
+  --primitive-spacing-3: 0.75rem;
+  --primitive-spacing-4: 1rem;
+  --primitive-spacing-5: 1.25rem;
+  --primitive-spacing-6: 1.5rem;
+  --primitive-spacing-8: 2rem;
+  --primitive-spacing-10: 2.5rem;
+  --primitive-spacing-12: 3rem;
+  --primitive-spacing-16: 4rem;
+  --primitive-spacing-24: 6rem;
+  --primitive-fontSize-xs: 0.75rem;
+  --primitive-fontSize-sm: 0.875rem;
+  --primitive-fontSize-base: 1rem;
+  --primitive-fontSize-lg: 1.125rem;
+  --primitive-fontSize-xl: 1.375rem;
+  --primitive-fontSize-2xl: 1.75rem;
+  --primitive-fontSize-3xl: 2.25rem;
+  --primitive-fontSize-4xl: 3rem;
+  --primitive-fontSize-5xl: 4rem;
+  --primitive-font-display: var(--font-display), 'Archivo', system-ui, sans-serif;
+  --primitive-font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, sans-serif;
+  --primitive-radius-sm: 0.5rem;
+  --primitive-radius-md: 0.75rem;
+  --primitive-radius-lg: 1rem;
+  --primitive-radius-xl: 1.5rem;
+  --primitive-radius-full: 9999px;
+  --primitive-shadow-lift: 0 16px 48px rgb(0 0 0 / 0.6);
+  --primitive-duration-press: 90ms;
+  --primitive-duration-fast: 160ms;
+  --primitive-duration-step: 420ms;
+  --primitive-easing-spring: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* === SEMANTIC === */
+:root {
+  --color-background: #0B0B0D;
+  --color-surface: #18181C;
+  --color-surface-raised: #202026;
+  --color-foreground: #F5F5F7;
+  --color-muted-foreground: #A9A9B4;
+  --color-faint-foreground: #8A8A96;
+  --color-border: #2C2C33;
+  --color-border-strong: #62626E;
+  --color-primary: #FF8A3D;
+  --color-primary-hover: #FF9A52;
+  --color-primary-pressed: #E8701F;
+  --color-primary-foreground: #1F0D02;
+  --color-selected: #FF8A3D;
+  --color-destructive: #FF6B5E;
+  --color-success: #4CD483;
+  --color-ring: #FFB27A;
+  --color-photo-placeholder: #202026;
+  --spacing-gutter: 1rem;
+  --spacing-stack: 0.75rem;
+  --spacing-section: 3rem;
+}
+
+/* === COMPONENTS === */
+:root {
+  --button-bg: #FF8A3D;
+  --button-fg: #1F0D02;
+  --button-hover-bg: #FF9A52;
+  --button-pressed-bg: #E8701F;
+  --button-height: 3.25rem;
+  --button-padding-x: 1.5rem;
+  --button-radius: 9999px;
+  --button-font-size: 1rem;
+  --button-ghost-bg: transparent;
+  --button-ghost-fg: #F5F5F7;
+  --button-ghost-border: #62626E;
+  --hero-height-phone: 52dvh;
+  --hero-scrim: linear-gradient(to top, rgb(11 11 13 / 0.96) 0%, rgb(11 11 13 / 0.55) 45%, rgb(11 11 13 / 0) 75%);
+  --hero-title-size: 3rem;
+  --plan-card-radius: 1.5rem;
+  --plan-card-min-height: 13rem;
+  --plan-card-padding: 1.25rem;
+  --plan-card-scrim: linear-gradient(to top, rgb(11 11 13 / 0.9) 0%, rgb(11 11 13 / 0) 65%);
+  --exercise-tile-bg: #18181C;
+  --exercise-tile-radius: 1rem;
+  --exercise-tile-image-ratio: 4 / 3;
+  --exercise-tile-selected-ring: #FF8A3D;
+  --exercise-tile-selected-ring-width: 2px;
+  --day-option-border: #62626E;
+  --day-option-border-selected: #FF8A3D;
+  --day-option-radius: 1rem;
+  --day-option-padding: 1rem;
+  --step-progress-track: #3B3B44;
+  --step-progress-fill: #FF8A3D;
+  --step-progress-height: 3px;
+  --input-bg: #18181C;
+  --input-border: #2C2C33;
+  --input-focus-ring: #FFB27A;
+  --input-height: 3.25rem;
+  --input-radius: 9999px;
+}

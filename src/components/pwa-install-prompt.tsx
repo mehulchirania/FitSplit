@@ -108,13 +108,13 @@ export function PwaInstallPrompt() {
       </div>
       <div className="pwa-install-actions">
         {installEvent ? (
-          <button className="button button-primary" onClick={installApp} type="button">
+          <button className="btn btn--primary" onClick={installApp} type="button">
             Install App
           </button>
         ) : null}
         <button
           aria-label="Hide install prompt for this visit"
-          className="button button-secondary"
+          className="btn btn--quiet"
           onClick={() => setIsHiddenForSession(true)}
           type="button"
         >

@@ -21,7 +21,7 @@ export default function GlobalError({
 
   return (
     <html lang="en">
-      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "var(--bg, #0A0A0A)", color: "var(--text, #f5f5f5)" }}>
+      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "var(--bg, #101014)", color: "var(--text, #f5f5f5)" }}>
         <div style={{
           display: "flex",
           flexDirection: "column",
@@ -44,8 +44,8 @@ export default function GlobalError({
             style={{
               marginTop: 8,
               padding: "10px 28px",
-              background: "var(--primary, #C8F135)",
-              color: "var(--primary-foreground, #0a0a0a)",
+              background: "#0A62C9",
+              color: "#fff",
               border: "none",
               borderRadius: "8px",
               cursor: "pointer",

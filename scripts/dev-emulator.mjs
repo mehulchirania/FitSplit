@@ -1,5 +1,5 @@
 /**
- * Starts Firebase Auth + Firestore emulators, seeds a test user, then runs
+ * Starts Firebase Auth + Firestore emulators, then runs
  * `next dev --webpack` wired to them. Never touches a real Firebase project.
  * Needs Java 11+ on PATH (Firestore emulator).  Ctrl+C stops everything.
  */
@@ -39,7 +39,6 @@ java.on("exit", async (code) => {
   process.on("SIGINT", () => { stop(); process.exit(0); });
   emu.on("exit", () => process.exit(0));
   await Promise.all([waitPort(9099), waitPort(8080)]);
-  await new Promise((r) => run("node", ["scripts/seed-emulator.mjs"]).on("exit", r));
   const next = run("npx", ["next", "dev", "--webpack"]);
   children.push(next);
   next.on("exit", () => { stop(); process.exit(0); });

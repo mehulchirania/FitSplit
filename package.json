@@ -24,10 +24,7 @@
     "test:coverage": "vitest run --coverage",
     "dev:emulator": "node scripts/dev-emulator.mjs",
     "emulators": "npx firebase-tools emulators:start --only auth,firestore --project demo-fitsplit",
-    "seed:emulator": "node scripts/seed-emulator.mjs",
     "test:rules": "node --experimental-vm-modules scripts/test-firestore-rules.mjs",
-    "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui",
     "knip": "knip",
     "prepare": "husky",
     "smoke": "node scripts/smoke-check.mjs"

@@ -35,7 +35,9 @@ export function Sheet({
   function onPointerMove(e: React.PointerEvent<HTMLDivElement>) {
     const d = drag.current;
     if (!d || !sheetRef.current) return;
-    const dy = Math.max(0, e.clientY - d.startY);
+    const raw = e.clientY - d.startY;
+    // Upward past rest resists progressively instead of stopping dead.
+    const dy = raw >= 0 ? raw : -(-raw * 80 * 0.55) / (80 + 0.55 * -raw);
     const dt = Math.max(1, e.timeStamp - d.lastT);
     d.velocity = (e.clientY - d.lastY) / dt;
     d.lastY = e.clientY;

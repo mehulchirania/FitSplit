@@ -18,7 +18,7 @@ type AppStatusScreenProps = {
 };
 
 function StatusButton({ action, variant }: { action: StatusAction; variant: "primary" | "secondary" }) {
-  const className = `button button-${variant}`;
+  const className = `btn btn--${variant === "primary" ? "primary" : "quiet"}`;
 
   if (action.href) {
     return (

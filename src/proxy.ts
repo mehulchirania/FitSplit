@@ -1,8 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 
-// Signed-in-only areas. Everything else (landing, legal pages, /signup) is public.
-const protectedPrefixes = ["/member", "/profile"] as const;
-
 const isProd = process.env.NODE_ENV === "production";
 
 /**
@@ -41,36 +38,16 @@ function buildCsp(nonce: string): string {
 }
 
 export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-
   // Fresh nonce per request (production only — dev CSP doesn't use it).
   const nonce = isProd ? btoa(crypto.randomUUID()) : "";
   const csp = buildCsp(nonce);
 
-  // Forward pathname + nonce + CSP on the request so Server Components can read the
+  // Forward nonce + CSP on the request so Server Components can read the
   // nonce (via headers()) and Next.js can apply it to the scripts it renders.
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-pathname", pathname);
   if (isProd) {
     requestHeaders.set("x-nonce", nonce);
     requestHeaders.set("Content-Security-Policy", csp);
-  }
-
-  const isProtected = protectedPrefixes.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
-  );
-
-  if (isProtected) {
-    // Cheap presence check only; the pages verify the session cookie for real
-    // (getCurrentUser / requireAuth) and redirect if it is invalid or revoked.
-    const hasSession =
-      request.cookies.has("fitsplit-session") || request.cookies.has("fitsplit-local-user");
-
-    if (!hasSession) {
-      const redirect = NextResponse.redirect(new URL("/", request.url));
-      redirect.headers.set("Content-Security-Policy", csp);
-      return redirect;
-    }
   }
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });

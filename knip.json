@@ -1,19 +1,29 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreBinaries": ["firebase"],
+  "ignoreBinaries": [
+    "firebase"
+  ],
   "workspaces": {
     ".": {
       "entry": [
         "src/app/**/{page,layout,template,loading,error,not-found,route,default}.{ts,tsx}",
-        "scripts/**/*.{js,mjs}",
-        "e2e/**/*.ts"
+        "scripts/**/*.{js,mjs}"
       ],
-      "project": ["src/**/*.{ts,tsx}", "e2e/**/*.ts"],
-      "ignoreDependencies": ["@opentelemetry/*", "postcss"]
+      "project": [
+        "src/**/*.{ts,tsx}"
+      ],
+      "ignoreDependencies": [
+        "@opentelemetry/*",
+        "postcss"
+      ]
     },
     "packages/core": {
-      "entry": ["src/*.ts"],
-      "project": ["src/**/*.ts"]
+      "entry": [
+        "src/*.ts"
+      ],
+      "project": [
+        "src/**/*.ts"
+      ]
     },
     "mobile": {}
   }

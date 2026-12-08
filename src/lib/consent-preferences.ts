@@ -1,8 +1,7 @@
 /**
  * Browser-side switch for the one optional processing activity: client-side error
  * diagnostics (Sentry browser SDK + masked session replay). Off unless the user opted in.
- * The account-level record lives on users/{uid}.consent.diagnostics; this flag is the
- * per-device switch the SDK reads at start-up, because Sentry initialises before login.
+ * This flag is the per-device switch the SDK reads at start-up.
  */
 export const DIAGNOSTICS_STORAGE_KEY = "fitsplit-diagnostics-consent";
 
