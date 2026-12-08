@@ -29,7 +29,7 @@ export function Photo({
       height={h}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
-      decoding="async"
+      decoding={priority ? "sync" : "async"}
     />
   );
 }

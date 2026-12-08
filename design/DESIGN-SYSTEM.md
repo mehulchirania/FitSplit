@@ -14,7 +14,7 @@ Dark, photo-led, one ember accent. Photos carry the colour; the interface stays 
 3. Text over a photo always sits on a scrim (`--hero-scrim`, `--plan-card-scrim`), never directly on the image.
 4. Shape: controls are full pills; cards and tiles use `lg` (16px) or `xl` (24px). Nothing square.
 5. Type: display face for screen titles and plan names only; system face for everything else. Large display text uses negative tracking (-0.02em); body stays at 0.
-6. Motion: steps slide horizontally on `--easing-spring`; going back slides the other way. Reduced motion swaps slides for a 160ms fade.
+6. Motion: steps slide horizontally on `--easing-spring`; going back slides the other way. Only the title and content move; the top bar and photo stay put. Reduced motion swaps slides for a 160ms fade. Beyond steps, motion only reports a change: the rest ring sweeps and flashes ember once when rest ends, the reached progress segment fills, a swapped exercise glows once. No entrance animation on page load.
 
 ## Contrast (measured)
 

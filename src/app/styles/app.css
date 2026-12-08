@@ -707,32 +707,47 @@
   border-radius: var(--radius-pill);
   flex: 1;
   height: var(--step-progress-height);
-  transition: background-color var(--dur-step) var(--spring);
 }
 
 .progress span[data-on] {
   background: var(--step-progress-fill);
 }
 
-/* steps slide; going back slides the other way */
-.stage__frame[data-dir="1"] {
+/* each step is a fresh screen, so the segment you just reached fills as it arrives */
+.progress span[data-current] {
+  background: linear-gradient(var(--step-progress-fill) 0 0) left / 100% 100% no-repeat var(--step-progress-track);
+}
+
+.stage__frame[data-dir="1"] .progress span[data-current] {
+  animation: segment-fill 520ms var(--spring) 160ms backwards;
+}
+
+@keyframes segment-fill {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+/* steps slide; going back slides the other way. Only what changes moves: the top bar and photo
+   are painted at once, so there is no blank frame between steps. */
+.stage__frame[data-dir="1"] :is(.hero__text, .stage__body) {
   animation: step-in-forward var(--dur-step) var(--spring);
 }
 
-.stage__frame[data-dir="-1"] {
+.stage__frame[data-dir="-1"] :is(.hero__text, .stage__body) {
   animation: step-in-back var(--dur-step) var(--spring);
 }
 
 @keyframes step-in-forward {
   from {
-    opacity: 0;
+    opacity: 0.3;
     transform: translateX(48px);
   }
 }
 
 @keyframes step-in-back {
   from {
-    opacity: 0;
+    opacity: 0.3;
     transform: translateX(-48px);
   }
 }
@@ -1269,6 +1284,21 @@
   padding-right: var(--space-3);
 }
 
+/* the row you just swapped in glows once, after the sheet is out of the way */
+.slot[data-fresh] {
+  animation: ember-wash 1100ms ease-out 220ms backwards;
+}
+
+@keyframes ember-wash {
+  from {
+    background-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-surface));
+  }
+}
+
+.status:not(:empty) {
+  animation: fade-in var(--dur-fast) ease-out;
+}
+
 .slot__main {
   align-items: center;
   background: none;
@@ -1433,8 +1463,15 @@
   border-color: var(--color-primary);
 }
 
+/* registered so the ring can sweep between timer ticks instead of jumping */
+@property --p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 .rest__ring {
-  --p: 0;
+  transition: --p 250ms linear;
   background: conic-gradient(var(--color-primary) calc(var(--p) * 1turn), var(--step-progress-track) 0);
   border-radius: 50%;
   display: grid;
@@ -1451,6 +1488,28 @@
   content: "";
   inset: 4px;
   position: absolute;
+}
+
+/* rest over: readable from across the bench, once */
+.rest[data-over] {
+  animation: ember-flash 1200ms ease-out;
+  border-color: var(--color-primary);
+}
+
+.rest[data-over] .rest__ring {
+  animation: ring-pop 600ms var(--spring);
+}
+
+@keyframes ember-flash {
+  from {
+    background-color: color-mix(in srgb, var(--color-primary) 35%, var(--bg));
+  }
+}
+
+@keyframes ring-pop {
+  40% {
+    transform: scale(1.12);
+  }
 }
 
 .rest__time {
@@ -1559,6 +1618,7 @@
 }
 
 .detail__steps {
+  animation: fade-in var(--dur-fast) ease-out;
   display: grid;
   gap: var(--space-2);
   margin: 0;
@@ -1667,6 +1727,12 @@
   }
 }
 
+@keyframes step-fade {
+  from {
+    opacity: 0.3;
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -1763,8 +1829,8 @@
 /* ── preferences ──────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .stage__frame[data-dir] {
-    animation: fade-in var(--dur-fast) ease;
+  .stage__frame[data-dir] :is(.hero__text, .stage__body) {
+    animation: step-fade var(--dur-fast) ease;
   }
 
   .fs-sheet[data-state="open"] {
@@ -1775,7 +1841,15 @@
     animation: fade-out 200ms ease forwards;
   }
 
+  .stage__frame[data-dir="1"] .progress span[data-current],
+  .rest[data-over] .rest__ring {
+    animation: none;
+  }
+
   .btn,
+  .brand,
+  .round-btn,
+  .today__card,
   .plan-card,
   .plan-card__photo,
   .day-option,

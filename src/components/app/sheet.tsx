@@ -53,9 +53,11 @@ export function Sheet({
     const dy = e.clientY - d.startY;
     el.style.removeProperty("transition");
     if (dy > 110 || d.velocity > 0.6) {
+      // Keep the dragged offset: the exit animation starts from where the finger let go.
       onOpenChange(false);
+    } else {
+      el.style.removeProperty("transform");
     }
-    el.style.removeProperty("transform");
   }
 
   return (

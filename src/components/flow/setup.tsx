@@ -52,7 +52,7 @@ export function Setup() {
             )}
             <div className="progress" role="progressbar" aria-valuemin={1} aria-valuemax={3} aria-valuenow={step + 1}>
               {[0, 1, 2].map((i) => (
-                <span key={i} data-on={i <= step || undefined} />
+                <span key={i} data-on={i <= step || undefined} data-current={i === step || undefined} />
               ))}
             </div>
             <Brand compact />
@@ -122,6 +122,12 @@ export function Setup() {
           )}
         </div>
       </div>
+      {/* fetch the next question's photo early, so it is there when the step changes */}
+      {step < PHOTO.length - 1 && (
+        <div hidden>
+          <Photo name={PHOTO[step + 1]} w={720} h={900} priority />
+        </div>
+      )}
     </main>
   );
 }

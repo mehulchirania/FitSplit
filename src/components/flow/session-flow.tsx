@@ -97,6 +97,13 @@ export function SessionFlow({ plan, day, index }: { plan: Plan; day: Day; index:
         )}
       </div>
 
+      {/* fetch the next exercise's photo early, so it is there when the step changes */}
+      {pos < slots.length && (
+        <div hidden>
+          <Photo name={pos + 1 < slots.length ? BOX_PHOTO[slots[pos + 1].box] : DAY_PHOTO[day.id]} w={720} h={900} priority />
+        </div>
+      )}
+
       <ExerciseSheet exercise={open} onClose={() => setOpen(null)} />
     </main>
   );
@@ -142,6 +149,7 @@ function Overview({
 }) {
   const [swapping, setSwapping] = useState<number | null>(null);
   const [status, setStatus] = useState("");
+  const [fresh, setFresh] = useState<number | null>(null);
   const minutes = sessionMinutes(slots);
   const title = `${day.title} day`;
   const lines = slots.map((s) => `${s.exercise.name}  ${doseLine(s)}`);
@@ -195,7 +203,7 @@ function Overview({
 
         <ol className="slot-list">
           {slots.map((s, i) => (
-            <li key={`${i}-${s.exercise.id}`} className="slot">
+            <li key={`${i}-${s.exercise.id}`} className="slot" data-fresh={fresh === i || undefined}>
               <button type="button" className="slot__main" onClick={() => onOpen(s.exercise)}>
                 <span className="slot__num" aria-hidden="true">{i + 1}</span>
                 <Thumb exercise={s.exercise} box={s.box} size={56} />
@@ -224,7 +232,14 @@ function Overview({
         </div>
         <p className="status" role="status">{status}</p>
         {swapped && (
-          <button type="button" className="link-btn overview__reset" onClick={onReset}>
+          <button
+            type="button"
+            className="link-btn overview__reset"
+            onClick={() => {
+              setFresh(null);
+              onReset();
+            }}
+          >
             Go back to the suggested exercises
           </button>
         )}
@@ -249,6 +264,7 @@ function Overview({
         onClose={() => setSwapping(null)}
         onChoose={(id) => {
           if (swapping !== null) onSwap(swapping, id);
+          setFresh(swapping);
           setSwapping(null);
         }}
       />
@@ -355,7 +371,7 @@ function Workout({
           </button>
           <div className="progress" role="progressbar" aria-label="Workout progress" aria-valuemin={1} aria-valuemax={total} aria-valuenow={pos + 1}>
             {Array.from({ length: total }, (_, i) => (
-              <span key={i} data-on={i <= pos || undefined} />
+              <span key={i} data-on={i <= pos || undefined} data-current={i === pos || undefined} />
             ))}
           </div>
           <Brand compact />
