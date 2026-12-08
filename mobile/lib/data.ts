@@ -1,6 +1,17 @@
 import { collection, doc, getDoc, getDocs, limit, query, where } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import type { LiftLog, DayLog, MealLog, GymNotice, SkipReason } from "@fitsplit/core";
+import type { LiftLog, DayLog, MealLog, SkipReason } from "@fitsplit/core";
+
+/** A notice a gym pins for its members. Mobile only: the shared core no longer models gyms. */
+export type GymNotice = {
+  id: string;
+  type: "rule" | "tip" | "reminder" | "announcement";
+  title: string;
+  body?: string;
+  isActive: boolean;
+  order: number;
+  createdAt: string;
+};
 
 export interface GymDetails {
   name: string;
@@ -107,7 +118,6 @@ export async function getMealLogs(gymId: string, memberId: string, date: string)
     logs.push({
       id: docSnap.id,
       memberId: String(data.memberId ?? memberId),
-      gymId: String(data.gymId ?? gymId),
       date: String(data.date ?? date),
       name: String(data.name ?? ""),
       kcal: Number(data.kcal ?? 0),
